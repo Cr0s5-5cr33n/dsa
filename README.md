@@ -1,0 +1,37 @@
+# ĐỒ ÁN CUỐI KỲ: QUẢN LÝ ĐIỂM SINH VIÊN (Đề tài 14)
+
+**Môn học:** Cấu trúc dữ liệu và giải thuật (DASA230179)  
+**Nhóm:** Nhóm 9  
+**Thành viên:**
+1. Đỗ Thị Kim Ngân (`member1`)
+2. Nguyễn Thị Như Ý (`member2`)
+3. Nguyễn Thiên Long (`member3`)
+
+---
+
+## 1. Giới thiệu bài toán & Cấu trúc dữ liệu chính
+Hệ thống hỗ trợ quản lý điểm của hàng nghìn đến 100.000 sinh viên đọc từ file CSV, cho phép tra cứu, sắp xếp đa tiêu chí, thống kê xếp hạng, lọc cảnh báo học vụ và hoàn tác thao tác sửa điểm.
+
+Toàn bộ cấu trúc dữ liệu và thuật toán lõi đều **tự cài đặt bằng Java thuần** (không dùng thư viện `java.util` cho phần lõi):
+* **`MyArrayList`**: Mảng động tự động nhân đôi kích thước lưu danh sách sinh viên.
+* **`MyHashTable`**: Bảng băm (xử lý đụng độ bằng danh sách liên kết đơn - Chaining, có `rehash`) dùng để tìm kiếm, thêm, xóa sinh viên theo MSSV với độ phức tạp trung bình $O(1)$.
+* **`MergeSort`**: Thuật toán sắp xếp trộn ổn định (Stable) độ phức tạp $O(n \log n)$ dùng cho sắp xếp xếp hạng đa tiêu chí.
+* **`MyStack`**: Ngăn xếp (LIFO) tự cài đặt phục vụ tính năng nâng cao **Hoàn tác (Undo)** khi sửa điểm.
+
+---
+
+## 2. Cấu trúc thư mục dự án
+
+```text
+dack/
+├── backend/src/
+│   ├── app/            # Tầng kết nối: Model Student, đọc/ghi CSV, ConsoleApp, Server HTTP
+│   ├── benchmark/      # Sinh dữ liệu mẫu 100.000 SV và đo thực nghiệm (SearchBench, SortBench)
+│   └── members/        # Module code riêng của từng thành viên (gồm CTDL, Demo, Test)
+│       ├── member1/    # MyArrayList, MyHashTable, CRUD & CSV
+│       ├── member2/    # MergeSort đa tiêu chí & Thống kê/Cảnh báo học vụ
+│       └── member3/    # MyStack & UndoManager (Hoàn tác sửa điểm)
+├── frontend/           # Giao diện Web (index.html, app.js) gọi API từ Java Server
+├── data/               # Chứa dữ liệu mẫu (students_sample.csv, students_100k.csv)
+├── docs/               # Báo cáo và slide thuyết trình
+└── README.md

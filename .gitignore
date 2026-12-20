@@ -1,0 +1,7 @@
+# Bỏ qua thư mục và file biên dịch Java
+out/
+*.class
+
+# Bỏ qua cấu hình riêng của IDE (nếu có)
+.vscode/
+.idea/
