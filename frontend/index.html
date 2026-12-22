@@ -29,11 +29,16 @@ dialog input { display:block; width:104px; margin-top:6px }
 #message { color:#0043ce; min-height:20px }
 #message.error,#problem { color:#b81921 }
 footer { justify-content:flex-end }
+#pageInput { width:64px; min-height:30px; padding:4px 6px; margin:0 2px; text-align:center; background:transparent; border:1px solid transparent; border-bottom:1px solid #525252; font-variant-numeric:tabular-nums }
+#pageInput:hover { background:#edf5ff }
+#pageInput:focus { outline:none; background:white; border:1px solid #0f62fe }
+#pageInput::-webkit-outer-spin-button,#pageInput::-webkit-inner-spin-button { -webkit-appearance:none; margin:0 }
+#pageInput[type=number] { -moz-appearance:textfield }
 </style>
 <script defer src="/app.js"></script>
 </head>
 <body>
-<header>Nhóm 9　 /　 Quản lý điểm sinh viên</header>
+<header>Nhóm 9  /  Quản lý điểm sinh viên</header>
 <main>
 <h1>Sổ điểm</h1>
 <p>Bản demo · Điểm sửa chỉ được giữ đến khi tắt máy chủ.</p>

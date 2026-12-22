@@ -60,6 +60,19 @@ public class M1Test {
                 "Nap 100.000 SV va tra cuu chinh xac (" + elapsedMs + " ms, dung luong bang bam: "
                         + bigTable.getCapacity() + ", dung do: " + bigTable.getCollisionCount() + ")");
 
+        // Test 5: Kiểm thử va chạm thực tế bằng 2 key có cùng mã hash (Aa và BB có cùng hash = 2112)
+        MyHashTable collisionTable = new MyHashTable(16);
+        collisionTable.put("Aa", new Student("Aa", "SV Va Cham 1", "23110A", 8, 8, 8));
+        collisionTable.put("BB", new Student("BB", "SV Va Cham 2", "23110A", 9, 9, 9));
+        check(collisionTable.getCollisionCount() >= 1
+                        && collisionTable.get("Aa") != null
+                        && collisionTable.get("BB") != null,
+                "Xu ly va cham (Separate Chaining) giua 'Aa' va 'BB' thanh cong");
+
+        // Test 6: Tìm và xóa MSSV không tồn tại
+        check(table.get("99999999") == null, "Tim MSSV khong ton tai tra ve null");
+        check(!table.remove("99999999"), "Xoa MSSV khong ton tai tra ve false");
+
         System.out.println("=== KET QUA: " + passed + " PASS / " + failed + " FAIL ===");
     }
 }

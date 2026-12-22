@@ -2,6 +2,7 @@ const get = id => document.getElementById(id)
 const tabs = document.querySelectorAll('[data-view]')
 let view = 'students'
 let page = 1
+let totalPages = 1
 let query = ''
 let version = 0
 
@@ -55,6 +56,50 @@ function render(items) {
     }
 }
 
+function renderPageControl() {
+    const container = get('page')
+    container.replaceChildren()
+    const before = document.createTextNode('Trang ')
+    const input = document.createElement('input')
+    input.type = 'number'
+    input.id = 'pageInput'
+    input.min = '1'
+    input.max = String(totalPages)
+    input.value = String(page)
+    input.setAttribute('aria-label', 'Số trang')
+    const after = document.createTextNode(` / ${totalPages}`)
+
+    input.onfocus = () => input.select()
+
+    const jump = () => {
+        let target = parseInt(input.value, 10)
+        if (isNaN(target)) {
+            input.value = String(page)
+            return
+        }
+        if (target < 1) target = 1
+        if (target > totalPages) target = totalPages
+        if (target !== page) {
+            load(view, target)
+        } else {
+            input.value = String(page)
+        }
+    }
+
+    input.onkeydown = event => {
+        if (event.key === 'Enter') {
+            event.preventDefault()
+            jump()
+        } else if (event.key === 'Escape') {
+            input.value = String(page)
+            input.blur()
+        }
+    }
+    input.onblur = jump
+
+    container.append(before, input, after)
+}
+
 async function load(target, number = 1, note = '') {
     const request = ++version
     try {
@@ -72,12 +117,13 @@ async function load(target, number = 1, note = '') {
         const pages = Math.max(1, Math.ceil(data.total / data.pageSize))
         if (number > pages) return load(target, pages, note)
         page = number
+        totalPages = pages
         view = target
         for (const tab of tabs) tab.setAttribute('aria-pressed', tab.dataset.view === view)
         render(data.items)
         get('prev').disabled = page === 1
         get('next').disabled = page === pages
-        get('page').textContent = `Trang ${page} / ${pages}`
+        renderPageControl()
         get('message').className = ''
         get('message').textContent = note + data.total.toLocaleString('vi-VN') + (view === 'statistics' ? ' lớp' : ' sinh viên')
     } catch (error) {
@@ -85,7 +131,7 @@ async function load(target, number = 1, note = '') {
         if (target === 'search') {
             get('head').replaceChildren()
             get('rows').replaceChildren()
-            get('page').textContent = ''
+            get('page').replaceChildren()
             get('prev').disabled = true
             get('next').disabled = true
             for (const tab of tabs) tab.setAttribute('aria-pressed', 'false')
