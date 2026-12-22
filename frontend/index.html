@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sổ điểm · Nhóm 9</title>
+<style>
+body { margin:0; font:15px system-ui,sans-serif; color:#161616 }
+header { background:#161616; color:white; padding:14px 5% }
+main { width:90%; max-width:1180px; margin:32px auto }
+h1 { font-size:36px; font-weight:400; margin:0 }
+p { color:#525252 }
+nav,form,footer { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:16px 0 }
+button,input { border:0; background:#f4f4f4; padding:10px 16px; font:inherit; min-height:40px; box-sizing:border-box }
+input { border-bottom:1px solid #525252; max-width:100% }
+button { cursor:pointer; color:#0043ce }
+button:hover,tr:hover { background:#edf5ff }
+button[aria-pressed=true],button.primary { color:white; background:#0f62fe }
+button:disabled { opacity:.45; cursor:default }
+#undo { margin-left:auto; background:#393939; color:white }
+.scroll { overflow:auto }
+table { width:100%; border-collapse:collapse; white-space:nowrap; font-variant-numeric:tabular-nums }
+th,td { padding:10px 12px; text-align:left; border-bottom:1px solid #e0e0e0 }
+th { background:#e0e0e0; font-weight:600 }
+td button { background:transparent; padding:4px; min-height:28px }
+dialog { max-width:85%; border:0; padding:24px }
+dialog::backdrop { background:#16161680 }
+dialog input { display:block; width:104px; margin-top:6px }
+#message { color:#0043ce; min-height:20px }
+#message.error,#problem { color:#b81921 }
+footer { justify-content:flex-end }
+</style>
+<script defer src="/app.js"></script>
+</head>
+<body>
+<header>Nhóm 9　 /　 Quản lý điểm sinh viên</header>
+<main>
+<h1>Sổ điểm</h1>
+<p>Bản demo · Điểm sửa chỉ được giữ đến khi tắt máy chủ.</p>
+<nav>
+<button data-view="students">Danh sách</button><button data-view="ranking">Xếp hạng</button>
+<button data-view="warnings">Cảnh báo học vụ</button><button data-view="statistics">Thống kê lớp</button>
+</nav>
+<form id="search">
+<input id="id" aria-label="Mã số sinh viên" placeholder="Nhập MSSV" required>
+<button class="primary">Tìm kiếm</button><button id="undo" type="button">↶ Hoàn tác lần sửa cuối</button>
+</form>
+<p id="message" role="status"></p>
+<div class="scroll"><table><thead id="head"></thead><tbody id="rows"></tbody></table></div>
+<footer><button id="prev">← Trước</button><span id="page"></span><button id="next">Sau →</button></footer>
+</main>
+<dialog id="editor">
+<h2 id="name"></h2>
+<form id="grades">
+<input type="hidden" name="mssv">
+<label>Toán<input type="number" name="toan" min="0" max="10" step="any" required></label>
+<label>Lý<input type="number" name="ly" min="0" max="10" step="any" required></label>
+<label>Hóa<input type="number" name="hoa" min="0" max="10" step="any" required></label>
+<button class="primary">Lưu điểm</button><button type="button" id="cancel">Hủy</button>
+</form>
+<p id="problem" role="alert"></p>
+</dialog>
+</body>
+</html>
