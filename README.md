@@ -1,6 +1,6 @@
 # ĐỒ ÁN CUỐI KỲ – CẤU TRÚC DỮ LIỆU VÀ GIẢI THUẬT
 
-- Nhóm: 9
+- Nhóm: 8
 - Lớp: 01 – DASA230179
 - Đề tài 14: Hệ thống quản lý điểm sinh viên
 
